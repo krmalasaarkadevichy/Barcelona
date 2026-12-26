@@ -1,0 +1,397 @@
+:root {
+  --barca-blue: #004d98;
+  --barca-garnet: #a50044;
+  --barca-gold: #dbb015;
+  --dark-bg: #0f1629;
+  --light-bg: #f4f6fa;
+  --text-main: #1e2433;
+  --text-muted: #525d73;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 10px 25px rgba(15, 22, 41, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans Georgian", "Montserrat", sans-serif;
+  color: var(--text-main);
+  background-color: var(--white);
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1140px, 90%);
+  margin: 0 auto;
+}
+
+.site-header {
+  background-color: rgba(15, 22, 41, 0.96);
+  border-bottom: 3px solid var(--barca-garnet);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, var(--barca-blue), var(--barca-garnet));
+  color: var(--barca-gold);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.95rem;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.main-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: var(--barca-gold);
+}
+
+/* === HERO სექცია === */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background: url("https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=1600&q=80")
+    center/cover no-repeat;
+  color: var(--white);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 77, 152, 0.85),
+    rgba(165, 0, 68, 0.72)
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 60px 0;
+}
+
+.hero-subtitle {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--barca-gold);
+  font-weight: 800;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.hero h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--barca-gold);
+  color: var(--dark-bg);
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-weight: 800;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--white);
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-dark {
+  background-color: var(--dark-bg);
+  color: var(--white);
+}
+
+.section-dark .text-block p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.section-light {
+  background-color: var(--light-bg);
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--barca-garnet);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.section-dark .section-tag {
+  color: var(--barca-gold);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 48px;
+}
+
+.section-header h2,
+.text-block h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.text-block p + p {
+  margin-top: 14px;
+}
+
+.image-block img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stats-list {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.stats-list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-list strong {
+  font-size: 1.7rem;
+  color: var(--barca-gold);
+  font-family: "Montserrat", sans-serif;
+}
+
+.stats-list span {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.trophy-card {
+  background-color: var(--white);
+  border: 1px solid #e3e7f0;
+  border-top: 5px solid var(--barca-blue);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.3s ease,
+    border-top-color 0.3s ease;
+}
+
+.trophy-card:hover {
+  transform: translateY(-6px);
+  border-top-color: var(--barca-garnet);
+}
+
+.trophy-number {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--barca-garnet);
+  margin-bottom: 10px;
+}
+
+.trophy-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.trophy-card p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.gallery-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.gallery-info {
+  padding: 20px;
+}
+
+.gallery-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: var(--barca-blue);
+}
+
+.gallery-info p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  background-color: var(--dark-bg);
+  color: rgba(255, 255, 255, 0.85);
+  border-top: 3px solid var(--barca-blue);
+  padding: 28px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.footer-motto {
+  color: var(--barca-gold);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .split-layout.reverse .image-block {
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .cards-grid,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .image-block img {
+    height: 260px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
